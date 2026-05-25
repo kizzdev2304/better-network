@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Better Network</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="capture-bar">
+        <select id="tab-select" title="Tab to capture"></select>
+        <button id="refresh-tabs" title="Refresh tab list">↻</button>
+        <button id="toggle-capture" class="capture-btn idle" title="Start/stop capturing the selected tab">● Start</button>
+        <span id="capture-status" class="status-idle" title="Capture status">Idle</span>
+        <span class="cap-spacer"></span>
+        <span id="error-banner" class="error-banner" hidden></span>
+      </div>
+
+      <div id="toolbar">
+        <button id="clear-btn" title="Clear captured requests">Clear</button>
+        <input
+          id="filter-input"
+          type="text"
+          placeholder="Filter by URL substring…"
+          spellcheck="false"
+          autocomplete="off"
+        />
+        <span id="count" class="count">0 requests</span>
+      </div>
+
+      <div id="split">
+        <div id="list-pane">
+          <div id="list-header">
+            <span class="col-method">Method</span>
+            <span class="col-status">Status</span>
+            <span class="col-url">URL</span>
+            <span class="col-duration">Time</span>
+          </div>
+          <div id="list" tabindex="0"></div>
+        </div>
+
+        <div id="divider" title="Drag to resize"></div>
+
+        <div id="detail-pane">
+          <div id="tabs">
+            <button class="tab active" data-tab="response">Response</button>
+            <button class="tab" data-tab="request">Request</button>
+            <button class="tab" data-tab="headers">Headers</button>
+            <button class="tab" data-tab="try">Try</button>
+          </div>
+          <div id="tab-content">
+            <div class="tab-pane active" data-pane="response">
+              <div class="empty-state">Select a request to view its response.</div>
+            </div>
+            <div class="tab-pane" data-pane="request">
+              <div class="empty-state">Select a request to view request details.</div>
+            </div>
+            <div class="tab-pane" data-pane="headers">
+              <div class="empty-state">Select a request to view response headers.</div>
+            </div>
+            <div class="tab-pane" data-pane="try">
+              <div class="empty-state">Select a request to try it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

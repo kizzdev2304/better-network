@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Better Network",
+  "version": "0.2.0",
+  "description": "Standalone-window network inspector with a collapsible JSON tree. Uses chrome.debugger.",
+  "minimum_chrome_version": "120",
+  "permissions": ["debugger", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Better Network"
+  }
+}
